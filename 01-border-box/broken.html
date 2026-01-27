@@ -48,17 +48,15 @@
   <body>
     <h1>01) Box Model: border-box (Broken)</h1>
     <p>
-      목표: 카드가 프레임 안에서 <b>딱 맞게</b> 보여야 한다. 그런데 지금은 뭔가
-      삐져나간다.
+      목표: 카드가 프레임 안에서 <b>width: 320px</b>로 보여야 한다.<br />
+      DevTools에서 카드 요소를 선택하여 실제 크기를 확인하여 보라. 뭔가
+      이상하다는 것을 느낄 것이다.
     </p>
 
     <div class="frame">
       <div class="card">
         <h2 class="title">Card Title</h2>
-        <p class="desc">
-          width는 320px인데 왜 프레임 안에서 딱 안 맞지? padding과 border는
-          어디에 붙는 거야?
-        </p>
+        <p class="desc">width는 320px인데 왜 320px이 아니지?</p>
       </div>
     </div>
 
