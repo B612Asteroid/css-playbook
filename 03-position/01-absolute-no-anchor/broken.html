@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[03-01] absolute no anchor - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .stage {
+        width: 520px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .card {
+        width: 320px;
+        padding: 16px;
+        border: 8px solid #111;
+        border-radius: 12px;
+        background: #f2f2f2;
+
+        /* ❌ 일부러 기준(anchor)을 주지 않는다 */
+      }
+
+      .title {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .desc {
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      .badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 2px solid #111;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>03) Position: absolute 기준점 없음 (Broken)</h1>
+    <p>
+      목표: 배지가 카드 오른쪽 위에 붙어야 한다. DevTools에서 <b>.badge</b>를
+      선택하고 “어디를 기준으로 top/right가 계산되는지” 확인해 봐라.
+    </p>
+
+    <div class="stage">
+      <div class="card">
+        <span class="badge">NEW</span>
+        <h2 class="title">Card Title</h2>
+        <p class="desc">
+          지금 배지가 카드가 아니라, 페이지 어딘가에 붙어버릴 가능성이 높다.
+          이유는 단 하나: 기준이 없다.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top: 16px">
+      힌트: absolute는 “부모”가 아니라, <b>가장 가까운 positioned 조상</b>을
+      찾는다.
+    </p>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[02-01] inline width - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      /* ✅ 핵심: inline → inline-block */
+      .label {
+        display: inline-block;
+        width: 200px;
+        padding: 8px;
+        border: 2px solid #111;
+        background: #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>02) Flow & Display: inline width (Fixed)</h1>
+    <p>
+      inline 요소는 글자 흐름의 일부라 width를 가질 수 없다. display를 바꿔야
+      “박스”로 취급된다.
+    </p>
+
+    <span class="label">INLINE LABEL</span>
+  </body>
+</html>

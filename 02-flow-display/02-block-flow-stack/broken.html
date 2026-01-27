@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[02-02] block flow - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .box {
+        padding: 12px;
+        border: 2px solid #111;
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>02) Flow & Display: block flow (Broken)</h1>
+    <p>
+      박스들이 자동으로 세로로 쌓인다. 아무 설정도 안 했는데 왜 이런 결과가
+      나올까?
+    </p>
+
+    <div class="box">BOX 1</div>
+    <div class="box">BOX 2</div>
+    <div class="box">BOX 3</div>
+  </body>
+</html>

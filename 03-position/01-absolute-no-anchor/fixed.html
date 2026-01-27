@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[03-01] absolute no anchor - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .stage {
+        width: 520px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .card {
+        width: 320px;
+        padding: 16px;
+        border: 8px solid #111;
+        border-radius: 12px;
+        background: #f2f2f2;
+
+        /* ✅ 핵심: absolute의 기준점을 만든다 */
+        position: relative;
+      }
+
+      .title {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .desc {
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      .badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 2px solid #111;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>03) Position: absolute 기준점 없음 (Fixed)</h1>
+    <p>
+      해결: 카드에 <code>position: relative</code>를 줘서 “좌표 기준”을 만든다.
+      relative는 이동이 목적이 아니라, <b>기준점 선언</b>으로 쓰이는 경우가
+      많다.
+    </p>
+
+    <div class="stage">
+      <div class="card">
+        <span class="badge">NEW</span>
+        <h2 class="title">Card Title</h2>
+        <p class="desc">
+          이제 배지의 top/right는 카드의 박스를 기준으로 계산된다.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
