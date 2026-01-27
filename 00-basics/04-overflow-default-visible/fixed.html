@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[00-04] overflow default visible - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 420px;
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      .panel {
+        height: 140px;
+        border: 8px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+
+        /* ✅ 핵심: 넘치면 스크롤로 처리 */
+        overflow: auto;
+      }
+
+      .content {
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #111;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>00) Basics: overflow 기본값 (Fixed)</h1>
+    <p>
+      overflow의 기본값은 visible이다. 고정 높이 컨테이너에서 내용이 넘치면,
+      <b>정책을 정해야</b> 한다.
+    </p>
+
+    <div class="frame">
+      <div class="panel">
+        <span class="badge">overflow: auto</span>
+        <p class="content">
+          이제 내용이 넘치면 스크롤이 생긴다. 이건 “버그를 고친 것”이 아니라,
+          “넘치는 상황에서 어떻게 처리할지” 정책을 결정한 거다. 실무에서는 UI
+          요구사항에 따라 hidden/auto/scroll 또는 레이아웃 변경을 선택한다.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

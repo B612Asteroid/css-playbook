@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[00-04] overflow default visible - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 420px;
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      /* ❌ 흔한 상황: 고정 높이 컨테이너 */
+      .panel {
+        height: 140px;
+        border: 8px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* 일부러 길게 */
+      .content {
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #111;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>00) Basics: overflow 기본값 (Broken)</h1>
+    <p>
+      패널 높이를 고정했는데 내용이 밖으로 삐져나온다. “버그”처럼 보이지만, 사실
+      이게 기본 동작이다.
+    </p>
+
+    <div class="frame">
+      <div class="panel">
+        <span class="badge">height: 140px</span>
+        <p class="content">
+          overflow의 기본값은 visible이다. 즉, 컨테이너보다 내용이 길면 밖으로
+          보이게 된다. 초보는 여기서 padding을 줄이거나 height를 늘린다. 하지만
+          선택지는 보통 세 개다: 숨기기, 스크롤, 레이아웃 변경.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top: 16px">힌트: <b>overflow의 기본값은 무엇일까?</b></p>
+  </body>
+</html>
