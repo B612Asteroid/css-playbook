@@ -9,7 +9,7 @@
   - `fixed.html` : 고친 예제
   - `README.md` : 문제/질문/핵심 정리
 
-## 학습 루프 (강제)
+## 학습 순서
 
 1. broken을 열고 “왜 깨졌는지”를 말로 설명한다
 2. README의 질문에 답을 가설로 세운다
@@ -46,4 +46,5 @@ css-playbook/
 
 1. 00-basics/ 내용을 읽고 전체적인 CSS에 대해 파악한다.
 2. 01- 부터 진행하며 감을 익히는데 집중한다.
+   - 진행 시, 해당 현상이나 CSS 옵션에 대해 이해하지 못할 경우 [https://developer.mozilla.org/ko/docs/Web/CSS](https://developer.mozilla.org/ko/docs/Web/CSS) 를 확인하여 각 옵션에 대한 설명을 이해한다.
 3. 현업 CSS를 분석하며(LMS, 지원센터, 문항 등) 진행한다.
