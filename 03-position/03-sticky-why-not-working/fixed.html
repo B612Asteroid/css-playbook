@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[03-03] sticky not working - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 420px;
+        height: 220px;
+        border: 4px solid #111;
+        padding: 12px;
+
+        /* ✅ sticky가 기준을 잡을 수 있게 */
+        overflow-y: auto;
+      }
+
+      .header {
+        position: sticky;
+        top: 0;
+
+        padding: 8px;
+        background: #ffe066;
+        font-weight: 800;
+        border-bottom: 2px solid #111;
+      }
+
+      .content {
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>03) Position: sticky 안 붙는 이유 (Fixed)</h1>
+    <p>
+      sticky는 viewport가 아니라,
+      <b>가장 가까운 스크롤 컨테이너</b>를 기준으로 동작한다.
+    </p>
+
+    <div class="frame">
+      <div class="header">STICKY HEADER</div>
+      <div class="content">
+        <p>이제 스크롤 시 헤더가 프레임 상단에 붙는다.</p>
+        <p>sticky는 absolute와 fixed의 중간 성격이다.</p>
+        <p>평소에는 흐름에 있고, 조건이 되면 고정된다.</p>
+        <p>중요한 건 “어디에 붙느냐”가 아니라 “무엇을 기준으로 하느냐”다.</p>
+        <p>overflow는 sticky의 동작 가능 여부를 결정한다.</p>
+        <p>sticky가 안 되면 position보다 먼저 overflow를 의심하자.</p>
+      </div>
+    </div>
+  </body>
+</html>

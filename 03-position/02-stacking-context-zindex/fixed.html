@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[03-02] z-index not working - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .wrapper {
+        position: relative;
+        width: 520px;
+        padding: 16px;
+        border: 2px dashed #aaa;
+      }
+
+      /* ✅ card를 stacking context에서 해방 */
+      .card {
+        position: static; /* 기본값 */
+        width: 320px;
+        padding: 16px;
+        border: 8px solid #111;
+        border-radius: 12px;
+        background: #f2f2f2;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 1;
+      }
+
+      /* ✅ 이제 같은 context에서 비교됨 */
+      .badge {
+        position: absolute;
+        top: -12px;
+        right: -12px;
+
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 2px solid #111;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 800;
+
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>03) Position: z-index 안 먹는 이유 (Fixed)</h1>
+    <p>
+      z-index는 숫자 크기 싸움이 아니다.<br />
+      <b>같은 stacking context 안에서만</b> 비교된다.
+    </p>
+
+    <div class="wrapper">
+      <div class="overlay"></div>
+
+      <div class="card">
+        <span class="badge">TOP</span>
+        <h2>Card</h2>
+        <p>이제 배지가 overlay 위로 올라온다.</p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[03-02] z-index not working - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .wrapper {
+        position: relative;
+        width: 520px;
+        padding: 16px;
+        border: 2px dashed #aaa;
+      }
+
+      .card {
+        position: relative;
+        width: 320px;
+        padding: 16px;
+        border: 8px solid #111;
+        border-radius: 12px;
+        background: #f2f2f2;
+        z-index: 1;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 2;
+      }
+
+      /* ❌ 숫자는 엄청 큰데... */
+      .badge {
+        position: absolute;
+        top: -12px;
+        right: -12px;
+
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 2px solid #111;
+        background: #fff;
+        font-size: 12px;
+        font-weight: 800;
+
+        z-index: 9999;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>03) Position: z-index 안 먹는 이유 (Broken)</h1>
+    <p>
+      목표: 배지가 모든 것 위에 떠야 한다.<br />
+      z-index를 <b>9999</b>까지 줬다.<br />
+      그런데도 overlay 뒤에 가려진다. 왜일까?
+    </p>
+
+    <div class="wrapper">
+      <div class="overlay"></div>
+
+      <div class="card">
+        <span class="badge">TOP</span>
+        <h2>Card</h2>
+        <p>숫자는 충분히 큰데, 왜 위로 안 올라올까?</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 16px">
+      힌트: 이 badge는 <b>어떤 stacking context</b> 안에 있을까?
+    </p>
+  </body>
+</html>
