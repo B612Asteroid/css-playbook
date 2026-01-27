@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[00-02] % width is parent - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .outer {
+        width: 600px;
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      /* ❌ 흔한 착각: 80%면 화면 기준일 거라고 생각 */
+      .inner {
+        width: 80%;
+        border: 8px solid #111;
+        border-radius: 12px;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>00) Basics: % width (Broken)</h1>
+    <p>
+      inner에 <code>width: 80%</code>를 줬다. 근데 왜 화면 크기 바꿔도 생각만큼
+      안 변하지?
+    </p>
+
+    <div class="outer">
+      <div class="inner">
+        <b>inner(80%)</b>
+        <p style="margin: 8px 0 0 0">
+          %는 “viewport”가 아니라 보통 “부모의 content box”를 기준으로 계산된다.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

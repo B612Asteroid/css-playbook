@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[00-02] % width is parent - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      /* ✅ 화면(뷰포트) 기준으로 변하는 컨테이너를 만들자 */
+      .outer {
+        width: min(90vw, 720px);
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      .inner {
+        width: 80%;
+        box-sizing: border-box;
+        border: 8px solid #111;
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .hint {
+        margin-top: 10px;
+        color: #444;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>00) Basics: % width (Fixed)</h1>
+    <p>
+      %는 부모 기준이다. 그러면 “부모가 뷰포트에 반응하도록” 설계하면 %도 같이
+      반응한다.
+    </p>
+
+    <div class="outer">
+      <div class="inner">
+        <b>inner(80%)</b>
+        <div class="hint">outer가 90vw로 변하니까 inner도 같이 변한다.</div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[01] border-box - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 360px;
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      /* ✅ 핵심 수정: border-box */
+      .card {
+        box-sizing: border-box;
+        width: 320px;
+        padding: 16px;
+        border: 8px solid #111;
+        border-radius: 12px;
+      }
+
+      .title {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .desc {
+        margin: 0;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>01) Box Model: border-box (Fixed)</h1>
+    <p>
+      해결: <b>width를 “최종 외곽 크기”로 취급</b>하게 만든다. padding/border가
+      width 안쪽으로 포함된다.
+    </p>
+
+    <div class="frame">
+      <div class="card">
+        <h2 class="title">Card Title</h2>
+        <p class="desc">
+          이제 카드가 프레임 안에서 기대한 폭으로 들어온다. width=320px이
+          “겉너비”가 된다.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top: 16px">
+      팁: 실무에선 보통 전역으로 <code>* { box-sizing: border-box; }</code>를
+      깔기도 한다. 근데 교본에선 개념이 흐려지니까 여기선 카드에만 적용했다.
+    </p>
+  </body>
+</html>

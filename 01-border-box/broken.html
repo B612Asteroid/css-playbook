@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[01] border-box - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 360px;
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      /* ❌ 의도적으로 깨뜨리는 코드
+               - width를 딱 맞춘다고 생각하지만
+               - padding/border가 width 바깥으로 더해져 실제 렌더링 폭이 커짐
+            */
+      .card {
+        width: 320px;
+        padding: 16px;
+        border: 8px solid #111;
+        border-radius: 12px;
+      }
+
+      .title {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .desc {
+        margin: 0;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>01) Box Model: border-box (Broken)</h1>
+    <p>
+      목표: 카드가 프레임 안에서 <b>딱 맞게</b> 보여야 한다. 그런데 지금은 뭔가
+      삐져나간다.
+    </p>
+
+    <div class="frame">
+      <div class="card">
+        <h2 class="title">Card Title</h2>
+        <p class="desc">
+          width는 320px인데 왜 프레임 안에서 딱 안 맞지? padding과 border는
+          어디에 붙는 거야?
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top: 16px">
+      힌트: DevTools에서 카드 요소 선택하고 <b>Computed → Box Model</b>을 봐라.
+    </p>
+  </body>
+</html>

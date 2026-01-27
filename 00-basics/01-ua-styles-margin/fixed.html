@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[00-01] UA styles margin - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+        border: 2px dashed #aaa;
+      }
+
+      /* ✅ 핵심: 기본 margin 리셋(교본용 최소 리셋) */
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      /* 대신 우리가 의도한 간격만 넣는다 */
+      .stack > * + * {
+        margin-top: 10px;
+      }
+
+      .panel {
+        border: 8px solid #111;
+        border-radius: 12px;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <h1>00) Basics: UA Styles (Fixed)</h1>
+      <p>기본 margin을 0으로 만들고, 간격은 우리가 명시적으로 설계한다.</p>
+
+      <div class="panel stack">
+        <h2>Panel Title</h2>
+        <p>
+          이제 spacing은 브라우저가 아니라 우리 설계로 결정된다. “왜 벌어졌지?”
+          같은 디버깅 비용이 사라진다.
+        </p>
+        <p>결론: CSS를 안 쓴 게 아니라, 이미 기본 CSS가 깔려 있던 거다.</p>
+      </div>
+    </div>
+  </body>
+</html>
