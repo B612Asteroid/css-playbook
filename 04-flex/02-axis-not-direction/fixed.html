@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[04-02] Axis not direction - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 680px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .row {
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+
+        display: flex;
+        height: 140px;
+
+        /* ✅ 가로(= main axis) 정렬 */
+        justify-content: center;
+
+        /* ✅ 세로(= cross axis) 정렬 */
+        align-items: center;
+
+        gap: 12px;
+      }
+
+      .box {
+        width: 120px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        padding: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.5;
+      }
+
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>04) Flex: axis로 사고하기 (Fixed)</h1>
+    <p>
+      Flex에서 정렬은 “방향”이 아니라 <b>축(axis)</b> 기준이다.<br />
+      가로(main axis)는 <code>justify-content</code>, 세로(cross axis)는
+      <code>align-items</code>.
+    </p>
+
+    <div class="frame">
+      <div class="row">
+        <div class="box">A</div>
+        <div class="box">B</div>
+        <div class="box">C</div>
+      </div>
+
+      <div class="note">
+        정리:<br />
+        - <code>justify-content</code>는 main axis 정렬<br />
+        - <code>align-items</code>는 cross axis 정렬<br />
+        - main/cross는 <code>flex-direction</code>에 따라 바뀐다
+      </div>
+    </div>
+  </body>
+</html>

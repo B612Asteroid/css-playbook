@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[04-03] flex-basis is not width - Fixed</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 720px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .row {
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+
+        display: flex;
+        gap: 12px;
+      }
+
+      /* ✅ 핵심: flex가 크기를 결정하는 방식으로 선언한다
+               flex: grow shrink basis
+             */
+      .item {
+        box-sizing: border-box;
+        flex: 0 0 200px; /* 고정 폭 선언 */
+        padding: 10px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.5;
+      }
+
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>04) Flex: width가 아니라 basis로 선언하기 (Fixed)</h1>
+    <p>
+      Flex에서 크기는 <code>width</code>만으로 “보장”되지 않는다.<br />
+      고정 폭이 필요하면 <code>flex: 0 0 200px</code>처럼 기준을 선언해야 한다.
+    </p>
+
+    <div class="frame">
+      <div class="row">
+        <div class="item">A<br />flex: 0 0 200px</div>
+        <div class="item">B<br />flex: 0 0 200px</div>
+        <div class="item">C<br />flex: 0 0 200px</div>
+        <div class="item">D<br />flex: 0 0 200px</div>
+      </div>
+
+      <div class="note">
+        정리:<br />
+        - <code>width</code>는 “원하는 크기”일 뿐, flex 시스템이 개입할 수
+        있다<br />
+        - <code>flex-basis</code>는 flex의 크기 계산에 직접 참여한다<br />
+        - shrink/grow가 0이 아니면 결과는 변할 수 있다
+      </div>
+    </div>
+  </body>
+</html>

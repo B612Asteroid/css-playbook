@@ -31,7 +31,7 @@ position, z-index, transform, opacity 등은
 서로 다른 context에 속한 요소들은
 숫자가 아무리 커도 직접 비교되지 않는다.
 
-그래서, stacking context를 생성하지 않고, 상위 context를 바라볼 수 있도록
+그래서, 불필요한 stacking context를 생성하지 않고, 기본값을 유지하기 위해
 `position: static`; 옵션을 사용해줘야 하는 것이다.
 
 정리하면 다음과 같다.

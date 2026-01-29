@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[04-01] Flow limitations - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 960px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      /* ❌ 기본 흐름 기반 레이아웃 */
+      .card {
+        display: inline-block;
+        width: 300px;
+        margin-right: 16px;
+        vertical-align: top;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .title {
+        font-weight: 700;
+        margin: 0 0 8px 0;
+      }
+
+      .desc {
+        margin: 0;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>04) Flex: Flow의 한계 (Broken)</h1>
+    <p>
+      목표: 카드 3개를 나란히 배치하고,
+      <b>아래 라인이 깔끔하게 맞아야</b> 한다.
+    </p>
+
+    <div class="frame">
+      <div class="card">
+        <h2 class="title">Card A</h2>
+        <p class="desc">내용이 짧은 카드.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="title">Card B</h2>
+        <p class="desc">
+          내용이 조금 더 길어진 카드. 줄 수가 늘어나면서 카드 높이가 달라진다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="title">Card C</h2>
+        <p class="desc">
+          이 카드는 내용이 훨씬 길다. 여러 줄의 텍스트가 들어가면서 카드 높이가
+          눈에 띄게 달라진다. flow 기반 배치에서는 이 차이를 구조적으로 해결할
+          방법이 없다.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top: 16px">
+      힌트: 각 카드의 <b>높이는 누가 결정하고 있을까?</b>
+    </p>
+  </body>
+</html>

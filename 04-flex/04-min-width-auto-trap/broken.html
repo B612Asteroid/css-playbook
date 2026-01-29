@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[04-04] min-width:auto trap - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 560px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* ❌ 핵심: 아무것도 안 하면(min-width 기본값 유지)
+               flex item은 기본적으로 min-width:auto라서
+               "콘텐츠 폭 이하로는 줄지 마"가 걸려버린다.
+             */
+      .card {
+        flex: 1;
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+      }
+
+      .label {
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      /* ellipsis 3종 세트 */
+      .text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        border: 1px dashed #666;
+        padding: 6px;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>04) Flex: ellipsis가 왜 안 먹지? (Broken)</h1>
+    <p>
+      목표: 긴 텍스트는 <b>…</b>로 줄여서 카드 안에 얌전히 들어가야 한다.<br />
+      근데 생각보다 멀쩡하게(?) 길게 보이거나, 레이아웃이 이상하게 느껴질 수
+      있다.
+    </p>
+
+    <div class="frame">
+      <div class="row">
+        <div class="card">
+          <div class="label">A</div>
+          <div class="text">Short</div>
+        </div>
+
+        <div class="card">
+          <div class="label">B</div>
+          <div class="text">VeryVeryVeryLongTextWithoutBreak</div>
+        </div>
+
+        <div class="card">
+          <div class="label">C</div>
+          <div class="text">Mid</div>
+        </div>
+      </div>
+
+      <div class="hint">
+        힌트: flex item의 기본값 <code>min-width: auto</code>는<br />
+        “콘텐츠 폭 이하로는 줄지 마”에 가깝다. (그래서 ellipsis가 기대대로 안
+        보이기도 함)
+      </div>
+    </div>
+  </body>
+</html>

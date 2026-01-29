@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[04-03] flex-basis is not width - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 720px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .row {
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+
+        display: flex;
+        gap: 12px;
+      }
+
+      /* ❌ 흔한 착각:
+               width를 줬으니 각 박스가 그 width를 "보장"할 거라고 생각
+               하지만 flex item은 shrink/grow로 크기가 바뀔 수 있다.
+            */
+      .item {
+        box-sizing: border-box;
+        width: 200px;
+        padding: 10px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.5;
+      }
+
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>04) Flex: width를 줬는데 왜 안 지켜지지? (Broken)</h1>
+    <p>
+      목표: 각 아이템이 <b>width: 200px</b>로 보이길 기대했다.<br />
+      DevTools로 실제 렌더링된 폭을 확인해봐라. 200이 아닐 수 있다.
+    </p>
+
+    <div class="frame">
+      <div class="row">
+        <div class="item">A<br />width: 200</div>
+        <div class="item">B<br />width: 200</div>
+        <div class="item">C<br />width: 200</div>
+        <div class="item">D<br />width: 200</div>
+      </div>
+
+      <div class="hint">
+        힌트: flex item은 기본값으로 <code>flex-shrink: 1</code>이다.<br />
+        공간이 부족하면 “줄어드는 게 정상”이다.
+      </div>
+    </div>
+  </body>
+</html>
