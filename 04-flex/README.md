@@ -88,8 +88,8 @@ Flex를 쓰는 순간, 사고 기준이 바뀐다.
 3. 03-flex-basis-is-not-width
    - Flex에서 width는 힌트일 뿐이다
 
-4. 04-shrink-why-it-breaks
-   - 왜 카드가 찌그러지는가
+4. 04-min-width-auto-trap
+   - 카드의 최소 크기가 왜 보장되지 않는가
 
 ---
 

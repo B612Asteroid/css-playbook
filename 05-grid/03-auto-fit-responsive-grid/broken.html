@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[05-03] responsive grid - Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        width: 720px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* ❌ 그냥 3열 고정 */
+        gap: 12px;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* ❌ breakpoint로 억지 대응: 기준이 늘어나면 계속 수정해야 함 */
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>05) Grid: breakpoint로 억지 반응형 (Broken)</h1>
+    <p>
+      목표: 화면이 줄면 3열 → 2열 → 1열로 바꾸고 싶다.<br />
+      근데 이 방식은 “카드 최소 폭”이 바뀌면 계속 조건을 고쳐야 한다.
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">A</div>
+        <div class="card">B</div>
+        <div class="card">C</div>
+        <div class="card">D</div>
+        <div class="card">E</div>
+        <div class="card">F</div>
+        <div class="card">G</div>
+        <div class="card">H</div>
+        <div class="card">I</div>
+      </div>
+
+      <div class="hint">
+        힌트: “열 개수”를 조건으로 박는 게 아니라,<br />
+        “카드가 최소 몇 px은 되어야 한다”를 선언하면 더 자연스럽다.
+      </div>
+    </div>
+  </body>
+</html>

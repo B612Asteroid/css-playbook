@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[05-01] why not flex-wrap - Broken</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 760px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        /* ❌ 핵심: 줄마다 남는 공간을 분배 → 행마다 컬럼 위치가 달라짐 */
+        justify-content: space-between;
+
+        /* ❌ stretch 착시 제거 */
+        align-items: flex-start;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .card {
+        width: 180px;
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .tall {
+        height: 160px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>05) Grid: flex-wrap으로 만든 “가짜 그리드” (Broken)</h1>
+    <p>
+      목표: 카드들이 <b>3열 그리드처럼</b> 깔끔하게 정렬되길 원했다.<br />
+      그런데 줄마다 아이템 수가 달라지면, 컬럼 위치가 흔들린다.
+    </p>
+
+    <div class="frame">
+      <div class="wrap">
+        <div class="card">A</div>
+        <div class="card tall">B<br />tall</div>
+        <div class="card">C</div>
+
+        <div class="card">D</div>
+        <div class="card tall">E<br />tall</div>
+        <!-- 일부러 5개만 둬서 마지막 줄이 2개가 되게 만든다 -->
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[05-03] auto-fit responsive grid - Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        width: 720px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        /* ✅ 핵심: 열 개수가 아니라 "최소 폭"을 선언 */
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .card {
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>05) Grid: auto-fit + minmax 반응형 (Fixed)</h1>
+    <p>
+      열 개수를 직접 정하지 않는다.<br />
+      <b>카드가 최소 180px은 되게</b>만 선언하면, grid가 알아서 열 수를
+      결정한다.
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">A</div>
+        <div class="card">B</div>
+        <div class="card">C</div>
+        <div class="card">D</div>
+        <div class="card">E</div>
+        <div class="card">F</div>
+        <div class="card">G</div>
+        <div class="card">H</div>
+        <div class="card">I</div>
+      </div>
+
+      <div class="note">
+        포인트:<br />
+        - <code>auto-fit</code>: 들어갈 수 있는 만큼 트랙(열)을 채운다<br />
+        - <code>minmax(180px, 1fr)</code>: 최소 180px, 남으면 비율로 확장<br />
+        - 반응형 기준을 “viewport 폭”이 아니라 “카드 최소 폭”으로 잡는다
+      </div>
+    </div>
+  </body>
+</html>

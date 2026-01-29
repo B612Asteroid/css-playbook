@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>[05-01] why not flex-wrap - Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        width: 760px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* ✅ 열 선언 */
+        gap: 12px;
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .card {
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .tall {
+        height: 160px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>05) Grid: 행과 열을 선언한 레이아웃 (Fixed)</h1>
+    <p>
+      Grid는 요소를 정렬하지 않는다.<br />
+      <b>컨테이너를 격자로 나눈다.</b>
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">A</div>
+        <div class="card tall">B<br />tall</div>
+        <div class="card">C</div>
+        <div class="card">D</div>
+        <div class="card tall">E<br />tall</div>
+        <div class="card">F</div>
+      </div>
+    </div>
+  </body>
+</html>

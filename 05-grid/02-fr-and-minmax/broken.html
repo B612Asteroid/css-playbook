@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[05-02] fr and minmax - Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        width: 720px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        /* ❌ px로 열을 박아버림: 컨테이너가 줄면 바로 터짐/넘침 */
+        grid-template-columns: 240px 240px 240px;
+        gap: 12px;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .card {
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>05) Grid: px로 박아버린 그리드 (Broken)</h1>
+    <p>
+      목표: 3열 그리드를 만들었다.<br />
+      근데 컨테이너가 줄어드는 순간, 레이아웃이 버티지 못한다.
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">A</div>
+        <div class="card">B</div>
+        <div class="card">C</div>
+        <div class="card">D</div>
+        <div class="card">E</div>
+        <div class="card">F</div>
+      </div>
+
+      <div class="hint">
+        힌트: “고정 폭 3개”는 비율이 아니라 박제다.<br />
+        레이아웃은 줄어들 때의 정책이 필요하다.
+      </div>
+    </div>
+  </body>
+</html>

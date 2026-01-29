@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[05-04] grid areas - Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        width: 900px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: 70px 1fr 60px;
+        gap: 12px;
+
+        /* ✅ 핵심: 레이아웃을 영역으로 선언 */
+        grid-template-areas:
+          "header  header"
+          "sidebar main"
+          "footer  footer";
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .box {
+        border: 2px solid #111;
+        border-radius: 10px;
+        padding: 12px;
+        background: #eee;
+        font-weight: 800;
+      }
+
+      /* ✅ 이름으로 배치 */
+      .header {
+        grid-area: header;
+      }
+      .sidebar {
+        grid-area: sidebar;
+      }
+      .main {
+        grid-area: main;
+      }
+      .footer {
+        grid-area: footer;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>05) Grid: areas로 레이아웃 선언 (Fixed)</h1>
+    <p>
+      Grid는 “칸”보다 더 강하게, <b>영역(areas)</b>을 선언할 수 있다.<br />
+      이러면 레이아웃이 코드가 아니라 <b>설계 문장</b>이 된다.
+    </p>
+
+    <div class="frame">
+      <div class="layout">
+        <div class="box header">HEADER</div>
+        <div class="box sidebar">SIDEBAR</div>
+        <div class="box main">MAIN</div>
+        <div class="box footer">FOOTER</div>
+      </div>
+
+      <div class="note">
+        포인트:<br />
+        - 좌표 대신 <code>grid-template-areas</code>로 레이아웃을 선언한다<br />
+        - 요소는 숫자 대신 <code>grid-area</code> 이름으로 배치된다<br />
+        - 변경/확장 시 “설계”를 읽고 수정할 수 있다
+      </div>
+    </div>
+  </body>
+</html>
