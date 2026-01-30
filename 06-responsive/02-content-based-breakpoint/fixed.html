@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[06-02] content breakpoint - Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        max-width: 920px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      /* ✅ 카드가 버틸 수 있는 최소 폭 */
+      :root {
+        --card-min: 240px;
+        --gap: 12px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(var(--card-min), 1fr));
+        gap: var(--gap);
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* 3열이 깨지는 지점:
+       240 * 3 + gap * 2 ≈ 744px */
+      @media (max-width: 740px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(var(--card-min), 1fr));
+        }
+      }
+
+      /* 2열이 깨지는 지점:
+       240 * 2 + gap ≈ 492px */
+      @media (max-width: 490px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        padding: 14px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>06) Responsive: 콘텐츠 기준 breakpoint (Fixed)</h1>
+    <p>
+      breakpoint를 “화면 감각”이 아니라<br />
+      <b>카드가 버틸 수 있는 최소 조건</b>에서 계산한다.
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">Card A</div>
+        <div class="card">Card B</div>
+        <div class="card">Card C</div>
+        <div class="card">Card D</div>
+        <div class="card">Card E</div>
+        <div class="card">Card F</div>
+      </div>
+
+      <div class="note">
+        포인트:<br />
+        - breakpoint 숫자는 <b>결과</b>다<br />
+        - 기준은 <code>--card-min</code> 하나다<br />
+        - 카드 디자인이 바뀌면 변수만 바꾸면 된다
+      </div>
+    </div>
+  </body>
+</html>

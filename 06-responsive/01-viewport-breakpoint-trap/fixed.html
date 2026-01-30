@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[06-01] content based breakpoint - Fixed</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .frame {
+        width: 100%;
+        max-width: 900px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 12px;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+
+        /* ✅ 최소폭을 가진 3열 */
+        grid-template-columns: repeat(3, minmax(220px, 1fr));
+      }
+
+      /* ✅ 3열이 “버티기 힘든” 지점(여유 포함)에서 2열로 */
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(220px, 1fr));
+        }
+      }
+
+      /* ✅ 2열이 버티기 힘든 지점에서 1열로 */
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>06) Responsive: 콘텐츠 기준 분기 (Fixed)</h1>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">Card A</div>
+        <div class="card">Card B</div>
+        <div class="card">Card C</div>
+        <div class="card">Card D</div>
+        <div class="card">Card E</div>
+        <div class="card">Card F</div>
+      </div>
+    </div>
+
+    <div class="note">
+      포인트:<br />
+      - 분기 기준은 “이 레이아웃이 버티는 최소 조건”이다<br />
+      - 숫자는 결과이지, 기준이 아니다<br />
+      - 이 breakpoint는 카드 크기가 바뀌면 다시 계산된다 (의도적으로)
+    </div>
+  </body>
+</html>

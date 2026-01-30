@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[06-03] grid to flex - Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        max-width: 420px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      :root {
+        --card-min: 200px;
+        --gap: 12px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(var(--card-min), 1fr));
+        gap: var(--gap);
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* ✅ 조건 충족 시 레이아웃 전략 변경 */
+      @media (max-width: 420px) {
+        .layout {
+          display: flex;
+          flex-direction: column;
+          gap: var(--gap);
+        }
+      }
+
+      .card {
+        padding: 14px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>06) Responsive: Grid → Flex 전략 전환 (Fixed)</h1>
+    <p>
+      이 지점부터는 “칸 배치”보다<br />
+      <b>위에서 아래로 읽는 흐름</b>이 더 중요해진다.
+    </p>
+
+    <div class="frame">
+      <div class="layout">
+        <div class="card">Card A</div>
+        <div class="card">Card B</div>
+        <div class="card">Card C</div>
+        <div class="card">Card D</div>
+      </div>
+
+      <div class="note">
+        포인트:<br />
+        - Grid는 2차원 관계를 표현할 때 강하다<br />
+        - 좁은 화면에서는 1차원 흐름이 더 자연스럽다<br />
+        - 이때는 <code>열 수 조정</code>이 아니라 <b>전략 전환</b>이 맞다
+      </div>
+    </div>
+  </body>
+</html>

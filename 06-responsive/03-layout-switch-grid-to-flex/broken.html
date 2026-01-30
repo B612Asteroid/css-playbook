@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[06-03] grid to flex - Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        max-width: 420px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      :root {
+        --card-min: 200px;
+        --gap: 12px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(var(--card-min), 1fr));
+        gap: var(--gap);
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* ❌ 끝까지 Grid 유지 */
+      @media (max-width: 420px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        padding: 14px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>06) Responsive: Grid를 끝까지 고집한 결과 (Broken)</h1>
+    <p>
+      목표: 화면이 아무리 줄어도 Grid 구조를 유지한다.<br />
+      하지만 이 시점부터 레이아웃은 “정렬”보다 “나열”에 가까워진다.
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">Card A</div>
+        <div class="card">Card B</div>
+        <div class="card">Card C</div>
+        <div class="card">Card D</div>
+      </div>
+
+      <div class="hint">
+        힌트:<br />
+        - 지금 이 구조는 “칸 배치”인가, “목록”인가?<br />
+        - Grid가 여전히 최선일까?
+      </div>
+    </div>
+  </body>
+</html>

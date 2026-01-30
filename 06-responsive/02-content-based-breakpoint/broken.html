@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[06-02] content breakpoint - Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        max-width: 920px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* ❌ 근거 없는 숫자 */
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        padding: 14px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>06) Responsive: 감각으로 정한 breakpoint (Broken)</h1>
+    <p>
+      목표: 화면이 줄어들면 열 수를 줄인다.<br />
+      동작은 한다. 하지만 이 숫자들은 설명이 안 된다.
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">Card A</div>
+        <div class="card">Card B</div>
+        <div class="card">Card C</div>
+        <div class="card">Card D</div>
+        <div class="card">Card E</div>
+        <div class="card">Card F</div>
+      </div>
+
+      <div class="hint">
+        힌트:<br />
+        - 카드가 몇 px 이하면 읽기 힘들어지는지는 고려했나?<br />
+        - 이 숫자는 카드 디자인이 바뀌어도 유지될까?
+      </div>
+    </div>
+  </body>
+</html>

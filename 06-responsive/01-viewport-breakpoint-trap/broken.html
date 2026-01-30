@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[06-01] viewport breakpoint trap - Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+      .frame {
+        width: 100%;
+        max-width: 900px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+
+        border: 6px solid #111;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      /* ❌ 숫자 기준 분기 */
+      @media (max-width: 768px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        padding: 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #eee;
+        font-weight: 700;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>06) Responsive: viewport 숫자에 의존한 분기 (Broken)</h1>
+    <p>
+      목표: 화면이 줄면 3열 → 2열 → 1열로 바뀌는 반응형을 만든다.<br />
+      동작은 하지만, 이 분기는 “설명”이 어렵다.
+    </p>
+
+    <div class="frame">
+      <div class="grid">
+        <div class="card">Card A</div>
+        <div class="card">Card B</div>
+        <div class="card">Card C</div>
+        <div class="card">Card D</div>
+        <div class="card">Card E</div>
+        <div class="card">Card F</div>
+      </div>
+
+      <div class="hint">
+        힌트:<br />
+        - 왜 768px인가?<br />
+        - 카드 크기가 바뀌면 이 숫자는 여전히 맞을까?
+      </div>
+    </div>
+  </body>
+</html>
