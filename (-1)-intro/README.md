@@ -198,6 +198,9 @@ CSS는
   - [https://developer.mozilla.org/ko/docs/Learn/CSS](https://developer.mozilla.org/ko/docs/Learn/CSS)
   - [https://developer.mozilla.org/ko/docs/Web/CSS](https://developer.mozilla.org/ko/docs/Web/CSS)
 
+- 자주 쓰이는 CSS 속성
+  - [https://velog.io/@bungouk6829/CSS-자주-사용되는-속성](https://velog.io/@bungouk6829/CSS-%EC%9E%90%EC%A3%BC-%EC%82%AC%EC%9A%A9%EB%90%98%EB%8A%94-%EC%86%8D%EC%84%B1)
+
 이 교본은 MDN의 정의를 기준으로 하되,
 초보자가 이해하기 어려운 부분을 **문제 상황 중심**으로 재구성했다.
 
