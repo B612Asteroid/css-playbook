@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06-04 Responsive Size — Fixed</title>
+    <style>
+      html {
+        font-size: 16px; /* 기준점 */
+      }
+
+      body {
+        font-family: system-ui;
+        padding: 1.5rem;
+      }
+
+      .wrap {
+        max-width: 22rem; /* ⭕ 컨텍스트 기준 */
+      }
+
+      .card {
+        width: 100%; /* ⭕ 부모에 종속 */
+        padding: 1rem; /* ⭕ 스케일 여백 */
+        border: 2px solid #111;
+        border-radius: 0.75rem;
+        background: #f2f2f2;
+      }
+
+      .title {
+        font-size: 1.125rem; /* ⭕ 사용자 환경 반영 */
+        margin-bottom: 0.75rem;
+      }
+
+      .desc {
+        font-size: 0.875rem;
+        line-height: 1.6;
+      }
+
+      .btn {
+        margin-top: 1rem;
+        min-height: 40px; /* ⭕ 행동 단위는 px */
+        padding: 0 1rem;
+        border: 2px solid #111;
+        background: #fff;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixed: 단위의 책임 분리</h1>
+
+    <div class="wrap">
+      <div class="card">
+        <div class="title">반응하는 카드</div>
+        <div class="desc">
+          폭은 부모에 따라 바뀌고,<br />
+          글자와 여백은 스케일을 유지하며,<br />
+          버튼은 눌리기 쉬운 크기를 보장한다.
+        </div>
+        <button class="btn">확인</button>
+      </div>
+    </div>
+
+    <p style="margin-top: 16px; color: #444">
+      관찰: 모든 단위가 “왜 이 단위를 쓰는지” 설명된다.
+    </p>
+  </body>
+</html>

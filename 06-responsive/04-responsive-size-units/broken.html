@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06-04 Responsive Size — Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .card {
+        width: 360px; /* ❌ 고정 폭 */
+        padding: 16px; /* ❌ 고정 여백 */
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+      }
+
+      .title {
+        font-size: 18px; /* ❌ 고정 글자 */
+        margin-bottom: 12px;
+      }
+
+      .desc {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken: px 중심 설계</h1>
+
+    <div class="card">
+      <div class="title">고정 카드</div>
+      <div class="desc">
+        화면이 줄어들면 카드가 넘치거나,<br />
+        텍스트가 답답해진다.
+      </div>
+    </div>
+
+    <p style="margin-top: 16px; color: #444">
+      관찰: px 값은 틀린 게 아니다.<br />
+      하지만 모든 책임을 px가 가져버렸다.
+    </p>
+  </body>
+</html>
