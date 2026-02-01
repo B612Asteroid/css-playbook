@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Page (CSS Capstone)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">Company</div>
+
+      <nav class="nav">
+        <a class="nav-item" href="#">Features</a>
+        <a class="nav-item" href="#">Enterprise</a>
+        <a class="nav-item" href="#">Support</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost">Sign in</button>
+        <button class="btn">Sign up</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1 class="hero-title">Pricing</h1>
+        <p class="hero-desc">
+          단순한 페이지 하나로, 타이포/여백/버튼/카드/반응형을 전부 연습한다. 이
+          문장은 60ch 근처에서 끊겨야 한다.
+        </p>
+      </section>
+
+      <section class="pricing-grid">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Free</h2>
+            <div class="price">
+              <span class="price-main">$0</span>
+              <span class="price-sub">/mo</span>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>10 users included</li>
+            <li>2 GB storage</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn btn-full">Sign up for free</button>
+        </article>
+
+        <article class="card card-featured">
+          <div class="card-head">
+            <h2 class="card-title">Pro</h2>
+            <div class="price">
+              <span class="price-main">$15</span>
+              <span class="price-sub">/mo</span>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>20 users included</li>
+            <li>10 GB storage</li>
+            <li>Priority email support</li>
+          </ul>
+          <button class="btn btn-full">Get started</button>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Enterprise</h2>
+            <div class="price">
+              <span class="price-main">$29</span>
+              <span class="price-sub">/mo</span>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>30 users included</li>
+            <li>15 GB storage</li>
+            <li>Phone & email support</li>
+          </ul>
+          <button class="btn btn-full">Contact us</button>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">FAQ</h2>
+
+        <ul class="faq">
+          <li class="faq-item">
+            <div class="faq-q">왜 여백은 스케일로 고정하나요?</div>
+            <div class="faq-a">
+              랜덤 px는 유지보수 비용만 올린다. 4/8/12/16/24 계단에서만 고른다.
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <div class="faq-q">버튼은 왜 min-height가 필요하죠?</div>
+            <div class="faq-a">
+              버튼은 텍스트 박스가 아니라 행동 단위다. 눌리는 영역을 보장해야
+              한다.
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <div class="faq-q">반응형에서 px를 무조건 금지하나요?</div>
+            <div class="faq-a">
+              아니다. 고정되어야 하는 책임(예: 클릭 최소 높이)은 px가 맞다.
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <div class="faq-q">긴 제목은 어떻게 처리하나요?</div>
+            <div class="faq-a ellipsis">
+              VeryVeryVeryLongTitleThatShouldBeTruncatedWhenSpaceIsNotEnoughInARealLayout
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="footer">© 2026 Company</footer>
+    </main>
+  </body>
+</html>

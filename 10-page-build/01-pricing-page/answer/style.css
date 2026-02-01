@@ -1,0 +1,229 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* typography */
+  --fs-1: 0.875rem; /* 14 */
+  --fs-2: 1rem; /* 16 */
+  --fs-3: 1.125rem; /* 18 */
+  --fs-4: 2rem; /* 32 */
+
+  --lh-body: 1.6;
+
+  --border: 2px solid #111;
+  --radius: 12px;
+  --bg: #fafafa;
+  --panel: #f2f2f2;
+  --text: #111;
+  --muted: #555;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: var(--fs-2);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: var(--s8) var(--s6);
+}
+
+/* header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s6);
+
+  padding: var(--s6) var(--s6);
+  border-bottom: var(--border);
+  background: white;
+}
+
+.brand {
+  font-weight: 900;
+}
+
+.nav {
+  display: flex;
+  gap: var(--s4);
+}
+
+.nav-item {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.header-actions {
+  display: flex;
+  gap: var(--s2);
+}
+
+/* buttons (min-height 책임) */
+.btn {
+  min-height: 40px; /* 행동 단위는 px */
+  padding: 0 var(--s4);
+  border: var(--border);
+  background: white;
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  line-height: 1; /* 텍스트 영향 최소화 */
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* hero */
+.hero {
+  padding: var(--s6) 0 var(--s8);
+}
+
+.hero-title {
+  margin: 0 0 var(--s2) 0;
+  font-size: var(--fs-4);
+  line-height: 1.15;
+}
+
+.hero-desc {
+  margin: 0;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* pricing grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+}
+
+.card {
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--s6);
+}
+
+.card-featured {
+  background: white;
+}
+
+.card-head {
+  margin-bottom: var(--s4);
+}
+
+.card-title {
+  margin: 0 0 var(--s2) 0;
+  font-size: var(--fs-3);
+  line-height: 1.2;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s1);
+}
+
+.price-main {
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.price-sub {
+  color: var(--muted);
+}
+
+.bullets {
+  margin: 0 0 var(--s6) 0;
+  padding-left: 1.2em;
+}
+
+.section {
+  margin-top: var(--s8);
+}
+
+.section-title {
+  margin: 0 0 var(--s3) 0;
+  font-size: var(--fs-3);
+  line-height: 1.2;
+}
+
+/* FAQ: 단순 나열은 flow */
+.faq {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.faq-item {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: white;
+  padding: var(--s4);
+  margin-bottom: var(--s3);
+}
+
+.faq-item:last-child {
+  margin-bottom: 0;
+}
+
+.faq-q {
+  font-weight: 800;
+  margin-bottom: var(--s2);
+}
+
+.faq-a {
+  color: var(--muted);
+}
+
+/* ellipsis: 구조 조건 포함 */
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* responsive: 1개 breakpoint만 */
+@media (max-width: 780px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.footer {
+  margin-top: var(--s8);
+  padding-top: var(--s6);
+  border-top: var(--border);
+  color: var(--muted);
+}
