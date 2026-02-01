@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-02 line-height — Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .btn {
+        min-height: 40px;
+        padding: 0 14px;
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        line-height: 1; /* ✅ 텍스트 영향 최소화 */
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      .btn.big {
+        font-size: 18px;
+      }
+      .btn.small {
+        font-size: 12px;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixed: line-height는 레이아웃 도구가 아니다</h1>
+    <p>
+      높이는 <code>min-height</code>로 보장하고,<br />
+      정렬은 <code>flex</code>로 처리한다.
+    </p>
+
+    <div class="row">
+      <button class="btn">확인</button>
+      <button class="btn big">확인</button>
+      <button class="btn small">확인</button>
+      <button class="btn">Confirm Action</button>
+      <button class="btn big">긴 텍스트 버튼</button>
+    </div>
+
+    <div class="note">
+      포인트:<br />
+      - <code>line-height</code>는 줄 박스 높이(텍스트 리듬)를 정한다<br />
+      - 레이아웃(높이/정렬)은 레이아웃 도구로 해결하는 게 안전하다
+    </div>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-03 Spacing Scale — Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .card {
+        width: 360px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+
+        /* ❌ 랜덤 여백 */
+        padding: 13px;
+        margin-bottom: 18px;
+      }
+
+      .title {
+        font-weight: 800;
+        margin-bottom: 7px; /* ❌ */
+      }
+
+      .desc {
+        margin: 0 0 11px 0; /* ❌ */
+        line-height: 1.5;
+        font-size: 14px;
+      }
+
+      .row {
+        display: flex;
+        gap: 9px; /* ❌ */
+      }
+
+      .btn {
+        padding: 7px 11px; /* ❌ */
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .hint {
+        color: #444;
+        line-height: 1.6;
+        margin-top: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken: 랜덤 여백</h1>
+
+    <div class="card">
+      <div class="title">Card title</div>
+      <p class="desc">
+        여백 값이 전부 제각각이면<br />
+        UI는 “뭔가 어색한데?”라는 느낌을 준다.
+      </p>
+      <div class="row">
+        <button class="btn">확인</button>
+        <button class="btn">취소</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Another card</div>
+      <p class="desc">
+        컴포넌트가 늘어날수록<br />
+        이 어색함은 누적된다.
+      </p>
+      <div class="row">
+        <button class="btn">확인</button>
+        <button class="btn">취소</button>
+      </div>
+    </div>
+
+    <div class="hint">
+      관찰: 값이 틀린 건 아닌데, 통일감이 없다.<br />
+      유지보수 시 “이건 12야? 14야?” 같은 싸움이 시작된다.
+    </div>
+  </body>
+</html>

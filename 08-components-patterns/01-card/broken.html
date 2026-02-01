@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-01 Card — Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      /* ❌ 카드가 자기 폭을 결정 */
+      .card {
+        width: 320px;
+        padding: 12px; /* ❌ 외부에서 또 만질 수 있음 */
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+        margin: 12px; /* ❌ 카드가 외부 여백까지 책임짐 */
+      }
+
+      .title {
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .desc {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken Card</h1>
+
+    <div class="card">
+      <div class="title">Card title</div>
+      <div class="desc">
+        텍스트가 길어지면 어떻게 될까?<br />
+        부모 레이아웃이 아니라 카드가 폭을 쥐고 있어서 컨텍스트가 바뀌면 항상
+        문제가 생긴다.
+      </div>
+    </div>
+  </body>
+</html>

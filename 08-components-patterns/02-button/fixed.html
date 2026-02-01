@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-02 Button — Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      /* ✅ 행동 단위로서의 버튼 */
+      .btn {
+        min-height: 40px; /* 클릭 영역 보장 */
+        padding: 0 16px;
+        font-size: 14px;
+        line-height: 1; /* 높이 계산에 관여하지 않게 */
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixed Button</h1>
+
+    <button class="btn">확인</button>
+    <button class="btn">Confirm Action</button>
+    <button class="btn">아주아주 긴 버튼 텍스트</button>
+  </body>
+</html>

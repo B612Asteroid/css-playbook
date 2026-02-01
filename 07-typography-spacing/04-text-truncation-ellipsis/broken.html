@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-04 Ellipsis — Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+        width: 520px;
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      .left {
+        flex: 0 0 auto; /* 왼쪽은 고정 */
+        padding: 10px 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+        font-weight: 700;
+      }
+
+      /* ❌ 문제의 주역: flex item 기본 min-width:auto */
+      .right {
+        flex: 1;
+        padding: 10px 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+      }
+
+      .title {
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .text {
+        /* ellipsis 3종 세트 */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        border: 1px dashed #666;
+        padding: 6px;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken: ellipsis가 안 먹는 느낌</h1>
+    <p>
+      텍스트에 <code>text-overflow: ellipsis</code>를 줬는데도<br />
+      실무에선 가끔 “…”가 안 보인다.
+    </p>
+
+    <div class="row">
+      <div class="left">고정 영역</div>
+      <div class="right">
+        <div class="title">제목</div>
+        <div class="text">아주아주아주아주아주아주 긴 텍스트가 들어온 상황</div>
+      </div>
+    </div>
+
+    <div class="hint">
+      관찰: “…”가 기대처럼 동작하지 않으면<br />
+      텍스트 문제가 아니라 <b>줄어들 공간이 없는 구조</b>일 수 있다.
+    </div>
+  </body>
+</html>

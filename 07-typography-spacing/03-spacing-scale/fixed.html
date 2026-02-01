@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-03 Spacing Scale — Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      :root {
+        --s-1: 4px;
+        --s-2: 8px;
+        --s-3: 12px;
+        --s-4: 16px;
+        --s-6: 24px;
+      }
+
+      .card {
+        width: 360px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+
+        padding: var(--s-4);
+        margin-bottom: var(--s-6);
+      }
+
+      .title {
+        font-weight: 800;
+        margin-bottom: var(--s-2);
+      }
+
+      .desc {
+        margin: 0 0 var(--s-3) 0;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .row {
+        display: flex;
+        gap: var(--s-2);
+      }
+
+      .btn {
+        min-height: 40px;
+        padding: 0 var(--s-3);
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .note {
+        color: #444;
+        line-height: 1.6;
+        margin-top: 14px;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixed: spacing scale</h1>
+
+    <div class="card">
+      <div class="title">Card title</div>
+      <p class="desc">
+        여백을 “스케일”로 통일하면<br />
+        UI가 즉시 안정된다.
+      </p>
+      <div class="row">
+        <button class="btn">확인</button>
+        <button class="btn">취소</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">Another card</div>
+      <p class="desc">
+        그리고 유지보수할 때는<br />
+        숫자가 아니라 단계만 고르면 된다.
+      </p>
+      <div class="row">
+        <button class="btn">확인</button>
+        <button class="btn">취소</button>
+      </div>
+    </div>
+
+    <div class="note">
+      포인트:<br />
+      - 랜덤 값 대신 <b>단계(스케일)</b>로 여백을 선택한다<br />
+      - 예: <code>4/8/12/16/24</code> 계단에서만 고른다<br />
+      - 컴포넌트가 늘어날수록 효과가 커진다
+    </div>
+  </body>
+</html>

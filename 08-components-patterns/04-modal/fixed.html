@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07-04 Modal — Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .page {
+        height: 1200px;
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .open {
+        min-height: 40px;
+        padding: 0 16px;
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ✅ 레이어: 전체 화면 덮는 오버레이 */
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        padding: 24px;
+
+        /* 중앙 배치 */
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ✅ 모달 박스 */
+      .modal {
+        width: min(420px, 100%);
+        background: #f2f2f2;
+        border: 2px solid #111;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .modal h2 {
+        margin: 0 0 8px 0;
+      }
+      .modal p {
+        margin: 0 0 12px 0;
+        line-height: 1.6;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      input {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #111;
+        border-radius: 8px;
+      }
+
+      .btn {
+        min-height: 40px;
+        padding: 0 14px;
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ✅ 모달 열렸을 때 body 스크롤 방지 */
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      /* 접근성: 포커스 표시 */
+      :focus-visible {
+        outline: 3px solid #4c9ffe;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixed Modal</h1>
+
+    <div class="page" id="page">
+      <button class="open" id="openBtn">모달 열기</button>
+
+      <p style="margin-top: 16px">
+        이제 모달은 레이어처럼 동작한다.<br />
+        - backdrop으로 뒤가 비활성화<br />
+        - 스크롤 락<br />
+        - ESC / 바깥 클릭 닫기<br />
+        - 포커스가 모달 밖으로 도망가지 않음
+      </p>
+    </div>
+
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-describedby="modalDesc"
+      >
+        <h2 id="modalTitle">모달</h2>
+        <p id="modalDesc">레이어/포커스/스크롤 책임을 가진 “행동 단위”다.</p>
+
+        <div class="row">
+          <input id="firstInput" placeholder="여기 입력" />
+          <button class="btn" id="closeBtn">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const openBtn = document.getElementById("openBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const overlay = document.getElementById("overlay");
+      const modal = overlay.querySelector(".modal");
+      const firstInput = document.getElementById("firstInput");
+
+      let lastFocus = null;
+
+      function openModal() {
+        lastFocus = document.activeElement;
+
+        document.body.classList.add("modal-open");
+        overlay.style.display = "flex";
+        overlay.setAttribute("aria-hidden", "false");
+
+        // 첫 포커스 지정
+        firstInput.focus();
+      }
+
+      function closeModal() {
+        overlay.style.display = "none";
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+
+        // 포커스 복원
+        if (lastFocus) lastFocus.focus();
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+
+      // backdrop 클릭 닫기 (modal 자체 클릭은 막아야 함)
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeModal();
+      });
+
+      // ESC 닫기
+      document.addEventListener("keydown", (e) => {
+        if (overlay.style.display !== "flex") return;
+        if (e.key === "Escape") closeModal();
+
+        // 최소 포커스 트랩: Tab이 모달 밖으로 못 나가게
+        if (e.key === "Tab") {
+          const focusables = modal.querySelectorAll(
+            'button, input, textarea, select, a[href], [tabindex]:not([tabindex="-1"])'
+          );
+          const list = Array.from(focusables).filter((el) => !el.disabled);
+          if (list.length === 0) return;
+
+          const first = list[0];
+          const last = list[list.length - 1];
+
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

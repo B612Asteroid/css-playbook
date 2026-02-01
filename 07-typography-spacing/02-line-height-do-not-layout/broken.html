@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-02 line-height — Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      /* ❌ classic: height = line-height */
+      .btn {
+        height: 40px;
+        line-height: 40px;
+        padding: 0 14px;
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+        display: inline-block;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      /* 일부러 글자 크기 바꿔서 “불안정함” 보여주기 */
+      .btn.big {
+        font-size: 18px;
+      }
+      .btn.small {
+        font-size: 12px;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken: line-height로 높이 맞추기</h1>
+    <p>
+      버튼을 세로 가운데 정렬하려고<br />
+      <code>height = line-height</code>를 썼다.
+    </p>
+
+    <div class="row">
+      <button class="btn">확인</button>
+      <button class="btn big">확인</button>
+      <button class="btn small">확인</button>
+      <button class="btn">Confirm Action</button>
+      <button class="btn big">긴 텍스트 버튼</button>
+    </div>
+
+    <div class="hint">
+      관찰: 같은 높이(40px)인데도 글자가 “가운데 같지 않게” 느껴질 수 있다.<br />
+      폰트/플랫폼이 바뀌면 더 잘 드러난다.
+    </div>
+  </body>
+</html>

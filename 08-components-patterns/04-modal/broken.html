@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07-04 Modal — Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .page {
+        height: 1200px; /* 스크롤 유발 */
+        border: 2px dashed #aaa;
+        padding: 16px;
+      }
+
+      .open {
+        padding: 10px 14px;
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      /* ❌ 그냥 'absolute'로 떠 있는 박스 */
+      .modal {
+        display: none;
+        position: absolute;
+        top: 120px;
+        left: 40px;
+
+        width: 360px;
+        padding: 16px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+      }
+
+      .modal h2 {
+        margin: 0 0 8px 0;
+      }
+      .modal p {
+        margin: 0 0 12px 0;
+        line-height: 1.6;
+      }
+
+      .close {
+        padding: 8px 12px;
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      input {
+        padding: 8px;
+        border: 2px solid #111;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken Modal</h1>
+
+    <div class="page">
+      <button class="open" id="openBtn">모달 열기</button>
+
+      <p style="margin-top: 16px">
+        스크롤 내려도 모달이 제대로 레이어처럼 행동하지 않는다.<br />
+        뒤 컨텐츠가 계속 살아있고, 클릭/포커스가 새기 쉽다.
+      </p>
+
+      <div class="modal" id="modal">
+        <h2>모달</h2>
+        <p>그냥 떠있는 박스. backdrop도 없고 포커스도 관리 안 함.</p>
+
+        <div class="row">
+          <input placeholder="여기 입력" />
+          <button class="close" id="closeBtn">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const openBtn = document.getElementById("openBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const modal = document.getElementById("modal");
+
+      openBtn.addEventListener("click", () => {
+        modal.style.display = "block";
+      });
+
+      closeBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

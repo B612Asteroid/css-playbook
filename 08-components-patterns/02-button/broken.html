@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-02 Button — Broken</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      /* ❌ 텍스트 크기에만 의존 */
+      .btn {
+        font-size: 14px;
+        padding: 6px 10px; /* 상황 따라 계속 바뀜 */
+        border: 2px solid #111;
+        background: #fff;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Broken Button</h1>
+
+    <button class="btn">확인</button>
+    <button class="btn">Confirm Action</button>
+    <button class="btn">아주아주 긴 버튼 텍스트</button>
+  </body>
+</html>

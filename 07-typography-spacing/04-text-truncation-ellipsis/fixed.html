@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>07-04 Ellipsis — Fixed</title>
+    <style>
+      body {
+        font-family: system-ui;
+        padding: 24px;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+        width: 520px;
+        border: 2px dashed #aaa;
+        padding: 12px;
+      }
+
+      .left {
+        flex: 0 0 auto;
+        padding: 10px 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+        font-weight: 700;
+      }
+
+      .right {
+        flex: 1;
+        min-width: 0; /* ✅ 핵심: 줄어들 수 있도록 허용 */
+        padding: 10px 12px;
+        border: 2px solid #111;
+        border-radius: 10px;
+        background: #f2f2f2;
+      }
+
+      .title {
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        border: 1px dashed #666;
+        padding: 6px;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: #444;
+        line-height: 1.6;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fixed: ellipsis가 동작하는 구조</h1>
+    <p>
+      ellipsis 자체는 맞았다.<br />
+      문제는 “줄어들 공간”을 구조가 허용하지 않았던 것이다.
+    </p>
+
+    <div class="row">
+      <div class="left">고정 영역</div>
+      <div class="right">
+        <div class="title">제목</div>
+        <div class="text">아주아주아주아주아주아주 긴 텍스트가 들어온 상황</div>
+      </div>
+    </div>
+
+    <div class="note">
+      포인트:<br />
+      - ellipsis 3종 세트는 기본기다<br />
+      - 하지만 <b>flex 컨텍스트</b>에선 <code>min-width: 0</code>이 자주
+      필요하다<br />
+      - “…”가 안 보이면 텍스트가 아니라 구조를 의심해라
+    </div>
+  </body>
+</html>
